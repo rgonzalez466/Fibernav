@@ -234,11 +234,54 @@ MH-07 ⇄ MH-15
 
 # Running the Platform
 
-## Start PostgreSQL + PostGIS
+## Database Setup (PostgreSQL + PostGIS)
+
+See the detailed instructions in [init-db/README.md](init-db/README.md).
+
+Quick start:
+
+1. Prerequisite: install Docker Desktop and verify with `docker --version`.
+
+2. Pull the PostgreSQL 17 image:
 
 ```bash
-docker compose up -d
+docker pull postgres:17
 ```
+
+3. Make the initialization script executable (project root or `init-db`):
+
+```bash
+chmod +x init-extension.sh
+```
+
+4. Build and start the services:
+
+```bash
+docker compose up -d --build
+```
+
+5. Connect to the running container (replace `<container_name>`):
+
+```bash
+docker exec -it <container_name> psql -U postgres
+```
+
+6. Inside the database, enable required extensions:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgrouting;
+```
+
+7. Initialize schema and seed data (from the project root):
+
+```bash
+docker exec -i <container_name> psql -U postgres -d your_database < init-db.sql
+docker exec -i <container_name> psql -U postgres -d your_database < init-db2.sql
+```
+
+After these steps the database is ready for the application.
 
 ---
 

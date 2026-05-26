@@ -1,0 +1,16 @@
+services:
+  postgres:
+    build: .
+    container_name: postgres17_advanced
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Aa123456*
+      POSTGRES_DB: fibernav
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:

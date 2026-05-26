@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="utf-8">
+
+  <title>Fiber Planner</title>
+
+  <!-- Leaflet core — MUST come before any plugins -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Leaflet-Draw — depends on Leaflet being loaded first -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+  <style>
+
+    html, body, #map {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    #map {
+      height: 100vh;
+    }
+
+    /* ── Basemap Switcher ───────────────────────────────────────── */
+    .basemap-control {
+      background: white;
+      padding: 8px 10px;
+      border-radius: 6px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+      font: 13px/1.5 Arial, sans-serif;
+    }
+
+    .basemap-control strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #555;
+    }
+
+    .basemap-btn {
+      display: block;
+      width: 100%;
+      margin-bottom: 4px;
+      padding: 5px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #f8f8f8;
+      cursor: pointer;
+      font-size: 12px;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .basemap-btn:last-child {
+      margin-bottom: 0;
+    }
+
+    .basemap-btn:hover {
+      background: #e8e8e8;
+    }
+
+    .basemap-btn.active {
+      background: #2563eb;
+      color: white;
+      border-color: #1d4ed8;
+    }
+
+    /* ── Drawn-lines sidebar ────────────────────────────────────── */
+    #drawn-lines-panel {
+      position: absolute;
+      top: 10px;
+      right: 50px;
+      z-index: 1000;
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+      font: 13px/1.5 Arial, sans-serif;
+      width: 220px;
+      display: none;           /* hidden until first line is drawn */
+    }
+
+    #drawn-lines-panel header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #555;
+    }
+
+    #drawn-lines-panel header button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #e74c3c;
+      font-size: 13px;
+      padding: 0 2px;
+    }
+
+    #drawn-lines-list {
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+
+    .drawn-line-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .drawn-line-item:hover {
+      background: #f3f4f6;
+    }
+
+    .drawn-line-item .swatch {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .drawn-line-item .label {
+      flex: 1;
+    }
+
+    .drawn-line-item .del-btn {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .drawn-line-item .del-btn:hover {
+      color: #e74c3c;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<!-- Drawn-lines sidebar (populated by app.js) -->
+<div id="drawn-lines-panel">
+  <header>
+    <span>Drawn Lines</span>
+    <button id="clear-all-btn" title="Remove all drawn lines">✕ Clear all</button>
+  </header>
+  <div id="drawn-lines-list"></div>
+</div>
+
+<script src="/app.js"></script>
+
+</body>
+
+</html>
